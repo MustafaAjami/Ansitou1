@@ -1,0 +1,14 @@
+{
+  "appId": "org.ansitou.quran",
+  "appName": "آنصتوا",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

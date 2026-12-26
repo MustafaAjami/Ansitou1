@@ -1,0 +1,48 @@
+# JavaScript dependencies and generated web bundle
+node_modules/
+www/
+npm-debug.log*
+
+# Build outputs & packaged installers/APKs
+release/
+dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.blockmap
+
+# Android / Gradle generated files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# iOS generated files and local signing state
+ios/**/public/
+ios/**/symlinks/
+ios/**/DerivedData/
+ios/**/build/
+ios/Pods/
+ios/App/Pods/
+ios/App/build/
+ios/App/output/
+ios/App/xcuserdata/
+ios/capacitor-cordova-ios-plugins/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+*.xcuserstate
+*.mobileprovision
+*.p12
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
