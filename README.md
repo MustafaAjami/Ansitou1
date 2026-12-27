@@ -9,10 +9,11 @@
 - متابعة التلاوة في الخلفية والتحكم بها من إشعارات أندرويد وسماعة الرأس وشاشة القفل.
 - تنزيل السور أو المصحف كاملًا للاستماع دون اتصال بالإنترنت عبر التخزين المحلي (IndexedDB).
 
-## تحميل وتثبيت تطبيق أندرويد
+## تحميل وتثبيت التطبيق
 
-- **صفحة المشاركة والتنزيل التلقائي:** https://mustafaajami.github.io/Ansitou1/
-- **رابط ملف APK المباشر الدائم:** https://github.com/MustafaAjami/Ansitou1/releases/latest/download/Ansitou-Android.apk
+- **صفحة المشاركة والتنزيل التلقائي (أندرويد وويندوز):** https://mustafaajami.github.io/Ansitou1/
+- **رابط ملف أندرويد (APK) المباشر الدائم:** https://github.com/MustafaAjami/Ansitou1/releases/latest/download/Ansitou-Android.apk
+- **رابط ملف ويندوز (EXE) المباشر الدائم:** https://github.com/MustafaAjami/Ansitou1/releases/latest/download/Ansitou-Windows-Setup.exe
 
 ## تشغيل نسخة الويب
 
