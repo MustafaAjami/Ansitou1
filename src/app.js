@@ -38,7 +38,7 @@
 
   // ---------- عناصر الواجهة ----------
   var els = {};
-  ["audioEl","reciterSel","surahSel","modeSurahBtn","modeAyahBtn","repeatSel","headsetSel","shuffleChk","autoDownloadChk","downloadAllBtn","deleteReciterSel","deleteDownloadsBtn","deleteHint","npSurahEl","npReciterEl","npAyahEl","ayahTextEl","downloadSurahBtn","deleteSurahBtn","dlBar","dlLabel","dlFill","dlPct","dlCancelBtn","netStatusEl","storageEl","pTitleEl","pSubEl","playBtn","prevSurahBtn","nextSurahBtn","prevNavLabel","nextNavLabel","seekEl","curTimeEl","durTimeEl","muteBtn","volEl","toastsEl"].forEach(function (id) { els[id] = $(id); });
+  ["audioEl","reciterSel","surahSel","modeSurahBtn","modeAyahBtn","repeatSel","headsetSel","shuffleChk","autoDownloadChk","downloadAllBtn","deleteReciterSel","deleteDownloadsBtn","deleteHint","npSurahEl","npReciterEl","npAyahEl","ayahTextEl","downloadSurahBtn","deleteSurahBtn","dlBar","dlLabel","dlFill","dlPct","dlCancelBtn","netStatusEl","storageEl","shareAppBtn","pTitleEl","pSubEl","playBtn","prevSurahBtn","nextSurahBtn","prevNavLabel","nextNavLabel","seekEl","curTimeEl","durTimeEl","muteBtn","volEl","toastsEl"].forEach(function (id) { els[id] = $(id); });
   var audio = els.audioEl;
   var ARTWORK_ABS = (window.__ARTWORK_DATA__ || new URL("src/images/artwork.jpg", window.location.href).href);
 
@@ -805,6 +805,21 @@
     els.downloadSurahBtn.addEventListener("click", function () { downloadSurah(state.surah); });
     els.deleteSurahBtn.addEventListener("click", function () { deleteSurahDownloads(state.surah); });
     els.dlCancelBtn.addEventListener("click", function () { state.dlCancelled = true; });
+    if (els.shareAppBtn) {
+      els.shareAppBtn.addEventListener("click", function () {
+        var shareUrl = "https://mustafaajami.github.io/Ansitou1/";
+        var shareText = "تطبيق آنصتوا — القرآن الكريم بصوت كبار القرّاء (صدقة جارية لروح وحيدة عجمي)\nتحميل وتثبيت التطبيق:";
+        if (navigator.share) {
+          navigator.share({ title: "تطبيق آنصتوا", text: shareText, url: shareUrl }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText + "\n" + shareUrl).then(function () {
+            toast("تم نسخ رابط تحميل التطبيق — يمكنك مشاركته الآن.");
+          }).catch(function () { toast("رابط التحميل: " + shareUrl); });
+        } else {
+          toast("رابط التحميل: " + shareUrl);
+        }
+      });
+    }
 
     els.volEl.addEventListener("input", function () {
       state.volume = (+els.volEl.value) / 100;

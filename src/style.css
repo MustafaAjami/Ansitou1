@@ -40,10 +40,16 @@ button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-v
 .brandText h1 { margin: 0; font-size: 24px; font-weight: 900; color: #f3e5bb; line-height: 1.3; }
 .brandText p { margin: 2px 0 0; color: #a9c4b2; font-size: 13px; line-height: 1.7; }
 .brandText .dedication { margin: 1px 0 0; color: #e8c15a; font-size: 13.5px; font-weight: 800; line-height: 1.7; }
-.topMeta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; padding-inline-start: 66px; }
+.topMeta { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; font-size: 12px; padding-inline-start: 66px; }
 .netStatus { color: #7ee2a8; font-weight: 700; }
 .netStatus.offline { color: #f0a35e; }
 .storageInfo { color: #8fb09b; }
+.sharePill {
+  margin-inline-start: auto; background: rgba(232,193,90,.14); color: #f3e5bb;
+  border: 1px solid rgba(232,193,90,.45); border-radius: 999px;
+  padding: 5px 12px; font-size: 12px; font-weight: 800; min-height: 32px;
+}
+.sharePill:active { background: rgba(232,193,90,.28); }
 
 /* اللوحات */
 .panel {
