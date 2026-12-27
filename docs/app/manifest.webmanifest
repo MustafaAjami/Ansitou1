@@ -1,0 +1,15 @@
+{
+  "name": "آنصتوا — القرآن الكريم بصوت كبار القرّاء",
+  "short_name": "آنصتوا",
+  "description": "مشغّل القرآن الكريم بصوت 30 قارئًا مع التنزيل للاستماع دون اتصال. صدقة جارية لروح وحيدة عجمي.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#07120d",
+  "theme_color": "#07120d",
+  "icons": [
+    { "src": "icon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable" }
+  ]
+}

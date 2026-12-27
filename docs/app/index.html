@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آنصتوا — القرآن الكريم بصوت كبار القرّاء</title>
+<meta name="description" content="تطبيق آنصتوا للاستماع إلى القرآن الكريم بصوت كبار القرّاء المشهورين، تلاوة كاملة للسور أو آية آية، مع تنزيل السور للاستماع دون اتصال.">
+<meta name="theme-color" content="#07120d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="آنصتوا">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.jpg">
+<link rel="icon" type="image/jpeg" href="src/images/artwork.jpg">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+<div id="app" dir="rtl" lang="ar">
+
+  <header id="topBar">
+    <div class="brand">
+      <img id="brandArtwork" src="src/images/artwork.jpg" alt="">
+      <div class="brandText">
+        <h1>آنصتوا</h1>
+        <p>تلاوات القرآن الكريم بصوت كبار القرّاء</p>
+        <p class="dedication">صدقة جارية لروح وحيدة عجمي</p>
+      </div>
+    </div>
+    <div class="topMeta">
+      <span id="netStatusEl" class="netStatus">● متصل</span>
+      <span id="storageEl" class="storageInfo">المخزون المحلي: —</span>
+      <button id="shareAppBtn" type="button" class="sharePill" aria-label="مشاركة رابط التطبيق">مشاركة التطبيق ↗</button>
+    </div>
+  </header>
+
+  <main id="mainArea">
+
+    <section class="panel" id="pickPanel">
+      <div class="field">
+        <label for="reciterSel">القارئ</label>
+        <select id="reciterSel" aria-label="اختر القارئ"></select>
+      </div>
+      <div class="field">
+        <label for="surahSel">السورة</label>
+        <select id="surahSel" aria-label="اختر السورة"></select>
+      </div>
+      <div class="field">
+        <label>طريقة التلاوة</label>
+        <div class="seg" role="group" aria-label="طريقة التلاوة">
+          <button id="modeSurahBtn" type="button">السورة كاملة</button>
+          <button id="modeAyahBtn" type="button">آية بآية</button>
+        </div>
+      </div>
+      <div class="rowActions">
+        <button id="downloadSurahBtn" type="button" class="accentBtn">تنزيل هذه السورة</button>
+        <button id="deleteSurahBtn" type="button" class="ghostBtn">حذف التنزيل</button>
+      </div>
+      <p class="hint">نزّل السورة أولًا لتشتغل التلاوة دون اتصال بالإنترنت، وتُحفظ على جهازك.</p>
+    </section>
+
+    <section class="panel" id="nowPlayingPanel">
+      <div class="npHead">
+        <img id="npArtwork" src="src/images/artwork.jpg" alt="">
+        <div class="npTitles">
+          <div id="npSurahEl" class="npSurah">اختر سورة من الأعلى لتبدأ التلاوة</div>
+          <div id="npReciterEl" class="npReciter">—</div>
+          <div id="npAyahEl" class="npAyah"></div>
+        </div>
+      </div>
+      <div id="npTextWrap" class="npTextWrap">
+        <div id="ayahTextEl" class="ayahText">نص السورة يظهر هنا، مع إبراز الآية الحالية في وضع «آية بآية».</div>
+      </div>
+    </section>
+
+    <details class="panel" id="settingsPanel">
+      <summary>إعدادات إضافية</summary>
+      <div class="settingsGrid">
+        <div class="field">
+          <label for="repeatSel">التكرار عند انتهاء المصحف</label>
+          <select id="repeatSel">
+            <option value="all">تكرار من أول القرآن (افتراضي)</option>
+            <option value="one">تكرار المقطع الحالي فقط</option>
+            <option value="off">التوقف عند آخر سورة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="headsetSel">أزرار سماعة الرأس / شاشة القفل</label>
+          <select id="headsetSel">
+            <option value="auto">تلقائي حسب وضع التلاوة</option>
+            <option value="ayah">تقدم إلى الآية التالية / السابقة</option>
+            <option value="surah">تقدم إلى السورة التالية / السابقة</option>
+          </select>
+        </div>
+        <label class="checkField"><input id="shuffleChk" type="checkbox"> تشغيل عشوائي للسور</label>
+        <label class="checkField"><input id="autoDownloadChk" type="checkbox"> تنزيل تلقائي أثناء التشغيل</label>
+        <button id="downloadAllBtn" type="button" class="accentBtn wide">تنزيل المصحف كاملًا بصوت هذا القارئ</button>
+        <div class="field">
+          <label for="deleteReciterSel">حذف التلاوات المُثبّتة على الجهاز حسب القارئ</label>
+          <select id="deleteReciterSel" aria-label="اختر قارئًا لحذف ملفاته المُنزّلة"></select>
+        </div>
+        <button id="deleteDownloadsBtn" type="button" class="ghostBtn wide dangerBtn">حذف ملفات القارئ المحدد من الجهاز</button>
+        <p class="hint" id="deleteHint">يُحذف ما نُزّل على هذا الجهاز فقط، ولا تتأثر ملفات بقية القرّاء.</p>
+        <p class="hint">تعمل التلاوة في الخلفية مع إغلاق الشاشة، وتظهر أزرار التحكم على شاشة القفل وفي سماعة الرأس.</p>
+      </div>
+    </details>
+
+    <div id="dlBar" class="dlBar" hidden>
+      <div class="dlTop">
+        <span id="dlLabel">جارٍ التنزيل…</span>
+        <button id="dlCancelBtn" type="button" class="ghostBtn small">إيقاف التنزيل</button>
+      </div>
+      <div class="dlTrack"><div id="dlFill" class="dlFill"></div></div>
+      <span id="dlPct" class="muted"></span>
+    </div>
+
+  </main>
+
+  <footer id="playerBar">
+    <div class="playerMain">
+      <div class="pTitlesRow">
+        <img id="pArtwork" src="src/images/artwork.jpg" alt="">
+        <div class="pTitles">
+          <div id="pTitleEl">آنصتوا</div>
+          <div id="pSubEl">اختر القارئ والسورة ثم اضغط تشغيل</div>
+        </div>
+      </div>
+      <div class="pControls">
+        <button id="prevSurahBtn" class="navBtn" type="button" title="السورة السابقة" aria-label="السورة السابقة"><span class="navIcon">⏮</span><span class="navLabel" id="prevNavLabel">سورة سابقة</span></button>
+        <button id="playBtn" type="button" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">▶</button>
+        <button id="nextSurahBtn" class="navBtn" type="button" title="السورة التالية" aria-label="السورة التالية"><span class="navIcon">⏭</span><span class="navLabel" id="nextNavLabel">سورة تالية</span></button>
+      </div>
+    </div>
+    <div class="pSeekRow">
+      <span id="curTimeEl" class="timeEl">0:00</span>
+      <input id="seekEl" type="range" min="0" max="1000" value="0" aria-label="موضع التلاوة">
+      <span id="durTimeEl" class="timeEl">0:00</span>
+      <button id="muteBtn" type="button" title="كتم الصوت" aria-label="كتم الصوت">🔊</button>
+      <input id="volEl" type="range" min="0" max="100" value="100" aria-label="مستوى الصوت">
+    </div>
+  </footer>
+
+  <div id="toastsEl" class="toasts" aria-live="polite"></div>
+  <audio id="audioEl" preload="metadata"></audio>
+</div>
+
+<script src="src/data.js"></script>
+<script src="src/store.js"></script>
+<script src="src/app.js"></script>
+<script src="ios-install.js"></script>
+
+</body>
+</html>
